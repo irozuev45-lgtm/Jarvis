@@ -1,10 +1,30 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #050a14;
+  color: #e0f7ff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  padding: 20px 15px;
+  overflow: hidden;
+}
+
 #orb {
-  width: 110px;
-  height: 110px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   background: url('icon.png') center/cover no-repeat;
   box-shadow: 0 0 20px rgba(0, 195, 255, 0.5);
   cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 10px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -12,8 +32,97 @@
   transform: scale(0.95);
 }
 
-/* Анимация свечения, когда Джарвис слушает или говорит */
 #orb.listening, #orb.speaking {
   box-shadow: 0 0 35px rgba(0, 225, 255, 0.95);
-  transform: scale(1.05);
+  transform: scale(1.06);
+}
+
+#status {
+  margin: 14px 0;
+  font-size: 14px;
+  color: #66d9ff;
+  text-align: center;
+  min-height: 20px;
+}
+
+#log {
+  flex: 1;
+  width: 100%;
+  max-width: 600px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(0, 195, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(10, 22, 40, 0.6);
+}
+
+#log div {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  background: rgba(0, 195, 255, 0.1);
+}
+
+#form {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#text {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 195, 255, 0.4);
+  background: #0a1628;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+#text:focus {
+  border-color: #00d8ff;
+}
+
+#form button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #00b8e6;
+  color: #050a14;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.bar button {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 195, 255, 0.35);
+  background: rgba(10, 25, 47, 0.85);
+  color: #99e6ff;
+  cursor: pointer;
+}
+
+.bar button:active {
+  background: rgba(0, 195, 255, 0.25);
 }
